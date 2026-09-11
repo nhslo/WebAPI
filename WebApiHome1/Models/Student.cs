@@ -1,4 +1,4 @@
-namespace WebApiLab1.Models;
+namespace WebApiHome1.Models;
 
 public class Student
 {

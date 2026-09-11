@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
-using WebApiLab1.Models;
+using WebApiHome1.Models;
 
-namespace WebApiLab1.Controllers;
+namespace WebApiHome1.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
