@@ -14,6 +14,12 @@
 
 Swagger доступен по адресу `/swagger` в режиме Development. Ответы API передаются в формате JSON. Для запуска установите .NET 8 SDK и выполните `dotnet restore`, затем `dotnet run`.
 
+## Скриншоты
+
+- [Swagger](docs/swagger.png)
+- [Результаты тестирования API](docs/test-results.png)
+- [Репозиторий GitHub](docs/github-repository.png)
+
 ## Пример POST
 
 ```json
