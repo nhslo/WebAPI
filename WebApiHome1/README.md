@@ -16,9 +16,13 @@ Swagger доступен по адресу `/swagger` в режиме Developmen
 
 ## Скриншоты
 
-- [Swagger](docs/swagger.png)
-- [Результаты тестирования API](docs/test-results.png)
-- [Репозиторий GitHub](docs/github-repository.png)
+### Swagger
+
+![Swagger с endpoint’ами API](docs/swagger.png)
+
+### Результаты тестирования
+
+![Результаты тестирования GET, POST и 404](docs/test-results.png)
 
 ## Пример POST
 

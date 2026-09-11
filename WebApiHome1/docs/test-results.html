@@ -1,9 +1,0 @@
-<!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><title>WebApiHome1 — результаты тестирования</title>
-<style>body{font:20px Arial;margin:48px;color:#222}h1{color:#1769aa}.ok{color:#16803c}pre{background:#f4f6f8;padding:18px;border-radius:8px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccd;padding:12px;text-align:left}</style></head>
-<body><h1>WebApiHome1 — проверка API</h1><p>Тестирование выполнено локально через Swagger/API.</p>
-<table><tr><th>Запрос</th><th>Результат</th></tr><tr><td>GET /api/students</td><td class="ok">200 OK — список из 2 студентов</td></tr><tr><td>GET /api/students/1</td><td class="ok">200 OK — Ayan</td></tr><tr><td>POST /api/students</td><td class="ok">200 OK — добавлен Arman, Id 3</td></tr><tr><td>GET /api/students/999</td><td class="ok">404 Not Found</td></tr></table>
-<h2>Пример POST-запроса</h2><pre>{
-  "name": "Arman",
-  "age": 22
-}</pre></body></html>
