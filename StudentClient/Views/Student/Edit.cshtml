@@ -1,0 +1,16 @@
+@model StudentClient.Models.Student
+@{
+    ViewData["Title"] = "Изменить студента";
+}
+<h1>Изменить студента</h1>
+<p class="text-muted">Текущие данные загружены через GET; сохранение отправит PUT-запрос.</p>
+<form asp-action="Edit" asp-route-id="@Model.Id" method="post" class="col-md-7 mt-4">
+    <input asp-for="Id" type="hidden" />
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+    <div class="mb-3"><label asp-for="FullName" class="form-label"></label><input asp-for="FullName" class="form-control" /><span asp-validation-for="FullName" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="Group" class="form-label"></label><input asp-for="Group" class="form-control" /><span asp-validation-for="Group" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="Course" class="form-label"></label><input asp-for="Course" class="form-control" type="number" min="1" max="6" /><span asp-validation-for="Course" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="Email" class="form-label"></label><input asp-for="Email" class="form-control" type="email" /><span asp-validation-for="Email" class="text-danger"></span></div>
+    <button type="submit" class="btn btn-primary">Сохранить</button> <a asp-action="Index" class="btn btn-link">Отмена</a>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

@@ -1,0 +1,8 @@
+@model StudentClient.Models.Student
+@{
+    ViewData["Title"] = "Удалить студента";
+}
+<h1>Удалить студента</h1>
+<div class="alert alert-warning">Подтвердите удаление записи. После подтверждения будет отправлен DELETE-запрос.</div>
+<dl class="row"><dt class="col-sm-3">ID</dt><dd class="col-sm-9">@Model.Id</dd><dt class="col-sm-3">ФИО</dt><dd class="col-sm-9">@Model.FullName</dd><dt class="col-sm-3">Группа</dt><dd class="col-sm-9">@Model.Group</dd><dt class="col-sm-3">Курс</dt><dd class="col-sm-9">@Model.Course</dd><dt class="col-sm-3">Email</dt><dd class="col-sm-9">@Model.Email</dd></dl>
+<form asp-action="Delete" method="post"><input type="hidden" name="id" value="@Model.Id" /><button type="submit" class="btn btn-danger">Подтвердить удаление</button> <a asp-action="Index" class="btn btn-link">Отмена</a></form>
