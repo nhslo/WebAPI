@@ -1,0 +1,18 @@
+@model StudentClient.Models.Student?
+@{
+    ViewData["Title"] = "Студент";
+}
+<h1>Информация о студенте</h1>
+@if (ViewBag.ErrorMessage is string error) { <div class="alert alert-danger">@error</div> }
+@if (Model is not null)
+{
+    <dl class="row mt-4">
+        <dt class="col-sm-3">ID</dt><dd class="col-sm-9">@Model.Id</dd>
+        <dt class="col-sm-3">ФИО</dt><dd class="col-sm-9">@Model.FullName</dd>
+        <dt class="col-sm-3">Группа</dt><dd class="col-sm-9">@Model.Group</dd>
+        <dt class="col-sm-3">Курс</dt><dd class="col-sm-9">@Model.Course</dd>
+        <dt class="col-sm-3">Email</dt><dd class="col-sm-9">@Model.Email</dd>
+    </dl>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-primary">Изменить</a>
+}
+<a asp-action="Index" class="btn btn-link">К списку студентов</a>

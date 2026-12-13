@@ -1,0 +1,14 @@
+@model StudentClient.Models.Student
+@{
+    ViewData["Title"] = "Добавить студента";
+}
+<h1>Добавить студента</h1>
+<form asp-action="Create" method="post" class="col-md-7 mt-4">
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+    <div class="mb-3"><label asp-for="FullName" class="form-label"></label><input asp-for="FullName" class="form-control" placeholder="Например, Иван Иванов" /><span asp-validation-for="FullName" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="Group" class="form-label"></label><input asp-for="Group" class="form-control" placeholder="SE-301" /><span asp-validation-for="Group" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="Course" class="form-label"></label><input asp-for="Course" class="form-control" type="number" min="1" max="6" /><span asp-validation-for="Course" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="Email" class="form-label"></label><input asp-for="Email" class="form-control" type="email" placeholder="student@example.com" /><span asp-validation-for="Email" class="text-danger"></span></div>
+    <button type="submit" class="btn btn-primary">Добавить</button> <a asp-action="Index" class="btn btn-link">Отмена</a>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }
