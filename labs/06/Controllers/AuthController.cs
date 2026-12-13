@@ -1,0 +1,23 @@
+using Microsoft.AspNetCore.Mvc;
+using WebApiLab6.Models;
+using WebApiLab6.Services;
+namespace WebApiLab6.Controllers;
+[ApiController]
+[Route("api/auth")]
+public sealed class AuthController(JwtTokenFactory tokenFactory, IWebHostEnvironment environment) : ControllerBase
+{
+    [HttpPost("login")]
+    public IActionResult Login(LoginRequest request)
+    {
+        if (request.Username != "student" || request.Password != "12345") return Unauthorized(new { message = "Неверный логин или пароль." });
+        var result = tokenFactory.Create(request.Username);
+        return Ok(new { accessToken = result.Token, tokenType = "Bearer", expiresAtUtc = result.ExpiresAtUtc });
+    }
+    [HttpPost("test-expired-token")]
+    public IActionResult CreateExpiredToken()
+    {
+        if (!environment.IsDevelopment()) return NotFound();
+        var result = tokenFactory.Create("student", TimeSpan.FromSeconds(-30));
+        return Ok(new { accessToken = result.Token, tokenType = "Bearer", expiresAtUtc = result.ExpiresAtUtc });
+    }
+}
